@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сырные истории - Тест</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #FFF5E3;
+      color: #30251D;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+      min-height: 100svh;
+      max-width: 90rem;
+      margin-inline: auto;
+      padding: clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .brand {
+      margin: 0 0 1.25rem;
+      font-family: Georgia, serif;
+      font-size: 1.375rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0 0 1.75rem;
+      font: normal clamp(2.125rem, 4vw, 4rem)/1.08 Georgia, serif;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: .65rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: .5rem;
+      color: inherit;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .primary { background: #FFD84D; border-color: #FFD84D; }
+    .button:hover { text-decoration: underline; }
+    .button:focus-visible { outline: 2px solid; outline-offset: 4px; }
+
+    .photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      border-radius: 1rem;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      max-width: 90rem;
+      margin-inline: auto;
+      padding: .8rem clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .site-header { border-bottom: 1px solid #D9C6AC; }
+    .menu-title { font-family: Georgia, serif; font-weight: bold; }
+    .menu nav { display: flex; flex-wrap: wrap; gap: .125rem 1.25rem; }
+    .menu a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid; outline-offset: 4px; }
+
+    .hero { min-height: clamp(32rem, 75svh, 52rem); }
+
+    .section {
+      max-width: 90rem;
+      margin-inline: auto;
+      padding: clamp(2.5rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .panel { background: #FFFAF1; border-block: 1px solid #D9C6AC; }
+    h2 { margin: 0 0 1.25rem; font: normal clamp(2rem, 3.4vw, 3.25rem)/1.1 Georgia, serif; }
+    .section p { max-width: 58ch; }
+    .section .button { margin-top: .75rem; }
+
+    .catalog-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+      gap: .75rem;
+      padding: 0;
+      margin: 1.5rem 0;
+      list-style: none;
+    }
+
+    .catalog-list li {
+      padding: 1rem 1.25rem;
+      border: 1px solid #D9C6AC;
+      border-radius: .75rem;
+      background: #FFF5E3;
+      font: 1.25rem/1.35 Georgia, serif;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    address { font-style: normal; }
+    .photo-placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 13rem;
+      margin: 0;
+      padding: 1.25rem;
+      border: 1px dashed #9C7955;
+      border-radius: 1rem;
+      background: #F7EAD5;
+      text-align: center;
+    }
+
+    .site-footer { border-top: 1px solid #D9C6AC; }
+    .site-footer .menu { font-size: .9rem; }
+
+    @media (max-width: 48rem) {
+      .menu { justify-content: flex-start; }
+      .menu nav { width: 100%; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 48rem) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+        gap: 1.75rem;
+      }
+    }
+    .hero-address { margin: 0 0 1.5rem; font-size: 1.125rem; }
+    .hero h1 { margin-bottom: .85rem; }
+    .store-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      gap: .75rem;
+    }
+    .store-photos .photo-placeholder { min-height: 8rem; }
+
+    .carousel { max-width: 46rem; }
+    .review-window {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+      touch-action: pan-y pinch-zoom;
+      border: 1px solid #D9C6AC;
+      border-radius: 1rem;
+      background: #FFFAF1;
+    }
+    .review {
+      grid-area: 1 / 1;
+      display: grid;
+      align-content: center;
+      gap: 1rem;
+      min-height: 12rem;
+      margin: 0;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      font: 1.375rem/1.45 Georgia, serif;
+    }
+    .review blockquote { margin: 0; }
+    .review figcaption {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font: 650 1rem/1.35 system-ui, sans-serif;
+    }
+    .review-avatar {
+      flex: 0 0 2.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .review[hidden] { display: grid; visibility: hidden; }
+    .review.is-entering { animation: review-enter .48s ease-out both; }
+    @keyframes review-enter {
+      from { transform: translateX(var(--entry-offset)); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .review-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem;
+      margin-top: .75rem;
+    }
+    .review-controls[hidden] { display: none; }
+    .review-controls .button { margin: 0; background: #FFFAF1; font: inherit; cursor: pointer; }
+    .review-arrow { justify-content: center; min-width: 3rem; }
+    .review-count { min-width: 3.25rem; text-align: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .review.is-entering { animation: none; }
+      #review-pause { display: none; }
+    }
+
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="menu">
+      <span class="menu-title">Сырные истории - Тест</span>
+      <nav aria-label="Разделы страницы">
+        <a href="#about">О сыроварне</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Магазин</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="brand">Сырные истории</p>
+      <h1 id="hero-title">Сыры собственного производства</h1>
+      <p class="hero-address">Магазин в Краснодаре, ул. Яна Полуяна, 53</p>
+      <nav class="actions" aria-label="Каталог и адрес магазина">
+        <a class="button primary" href="https://syrnye-istorii.clients.site/#services">Посмотреть сыры</a>
+        <a class="button" href="#contacts">Адрес магазина</a>
+      </nav>
+    </div>
+    <img class="photo" src="2024-09-14%2012-11-32.JPG" alt="Три рыжеватые головки сыра на фоне стеллажей">
+  </section>
+
+  <section class="section" id="about">
+    <h2>О сыроварне</h2>
+    <p>Сыроварня «Сырные истории» находится в Абинском районе Краснодарского края.</p>
+    <address>Село Варнавинское, Абинский район, ул. Степная, 65</address>
+    <p><a href="https://promkuban.ru/partners/spsk-syrnye-istorii">Сыроварня на Промышленном портале Краснодарского края</a></p>
+  </section>
+
+  <div class="panel">
+    <section class="section" id="catalog">
+      <h2>Каталог</h2>
+      <p>Несколько сыров из ассортимента магазина.</p>
+      <ul class="catalog-list" role="list">
+        <li>Прима Сале</li>
+        <li>Буррата</li>
+        <li>Рикотта</li>
+        <li>Моцарелла</li>
+        <li>Халуми</li>
+        <li>Бергкайзе выдержанный</li>
+      </ul>
+      <a class="button primary" href="https://syrnye-istorii.clients.site/#services">Весь каталог и цены</a>
+    </section>
+  </div>
+
+  <section class="section" id="reviews">
+    <h2>Отзывы</h2>
+    <div class="carousel" aria-label="Карусель отзывов" role="group">
+      <div class="review-window" id="review-window" aria-live="off">
+        <figure class="review" aria-label="Отзыв 1 из 4">
+          <blockquote>«Сыры это что то ❤️»</blockquote>
+          <figcaption><img class="review-avatar" src="review-yana.webp" alt="">Яна С.</figcaption>
+        </figure>
+        <figure class="review" aria-label="Отзыв 2 из 4" hidden>
+          <blockquote>«Очень вкусные сыры, колбасы и другие вкусности!!!»</blockquote>
+          <figcaption><img class="review-avatar" src="review-svetlana.webp" alt="">Светлана</figcaption>
+        </figure>
+        <figure class="review" aria-label="Отзыв 3 из 4" hidden>
+          <blockquote>«Очень вкусный кофе и сыр 😍»</blockquote>
+          <figcaption><img class="review-avatar" src="review-olga.webp" alt="">Ольга Парий</figcaption>
+        </figure>
+        <figure class="review" aria-label="Отзыв 4 из 4" hidden>
+          <blockquote>«Лучший кофе, лучший сыр, лучший бейгл и сырный круассан 😍»</blockquote>
+          <figcaption><img class="review-avatar" src="review-evgenia.webp" alt="">Евгения Кожа</figcaption>
+        </figure>
+      </div>
+      <div class="review-controls" hidden>
+        <button class="button review-arrow" type="button" id="review-prev" aria-label="Предыдущий отзыв" aria-controls="review-window">←</button>
+        <span class="review-count" id="review-count">1 / 4</span>
+        <button class="button review-arrow" type="button" id="review-next" aria-label="Следующий отзыв" aria-controls="review-window">→</button>
+        <button class="button" type="button" id="review-pause" aria-controls="review-window">Пауза</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel">
+    <section class="section contact-grid" id="contacts">
+      <div>
+        <h2>Магазин в Краснодаре</h2>
+        <address>Краснодар, Фестивальный микрорайон, ул. Яна Полуяна, 53</address>
+      </div>
+      <div class="store-photos" aria-label="Места для новых фото магазина">
+        <p class="photo-placeholder">Фото входа</p>
+        <p class="photo-placeholder">Фото витрины</p>
+        <p class="photo-placeholder">Фото интерьера</p>
+      </div>
+    </section>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="menu">
+      <span>Сырные истории - Тест</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+  <script>
+    const reviewWindow = document.querySelector('#review-window');
+    const reviews = [...reviewWindow.querySelectorAll('.review')];
+    const controls = document.querySelector('.review-controls');
+    const pauseButton = document.querySelector('#review-pause');
+    const count = document.querySelector('#review-count');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const readingTime = 3000;
+    let active = 0;
+    let paused = false;
+    let inView = false;
+    let hasEntered = false;
+    let timer;
+    let touchStart;
+
+    function updatePlayback() {
+      clearTimeout(timer);
+      const playing = inView && !paused && !reduceMotion.matches;
+      pauseButton.textContent = paused ? 'Продолжить' : 'Пауза';
+      reviewWindow.setAttribute('aria-live', playing ? 'off' : 'polite');
+      if (playing && !document.hidden) {
+        timer = setTimeout(() => showReview(1), readingTime);
+      }
+    }
+
+    function showReview(direction) {
+      reviews[active].hidden = true;
+      reviews[active].classList.remove('is-entering');
+      active = (active + direction + reviews.length) % reviews.length;
+      const incoming = reviews[active];
+      incoming.style.setProperty('--entry-offset', direction > 0 ? '3rem' : '-3rem');
+      incoming.hidden = false;
+      incoming.classList.add('is-entering');
+      count.textContent = (active + 1) + ' / ' + reviews.length;
+      updatePlayback();
+    }
+
+    function turnManually(direction) {
+      paused = true;
+      updatePlayback();
+      showReview(direction);
+    }
+
+    document.querySelector('#review-prev').addEventListener('click', () => turnManually(-1));
+    document.querySelector('#review-next').addEventListener('click', () => turnManually(1));
+    pauseButton.addEventListener('click', () => {
+      paused = !paused;
+      updatePlayback();
+    });
+
+    reviewWindow.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+      if (touchStart) clearTimeout(timer);
+    }, { passive: true });
+
+    reviewWindow.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const end = event.changedTouches[0];
+      const horizontal = end.clientX - touchStart.clientX;
+      const vertical = end.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(horizontal) >= 45 && Math.abs(horizontal) > Math.abs(vertical) * 1.4) {
+        turnManually(horizontal < 0 ? 1 : -1);
+      } else {
+        updatePlayback();
+      }
+    }, { passive: true });
+
+    reviewWindow.addEventListener('touchcancel', () => {
+      touchStart = null;
+      updatePlayback();
+    });
+
+    reduceMotion.addEventListener('change', updatePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      if (inView && !hasEntered) {
+        hasEntered = true;
+        reviews[active].style.setProperty('--entry-offset', '3rem');
+        reviews[active].classList.add('is-entering');
+      }
+      updatePlayback();
+    }, { threshold: 0.35 });
+    observer.observe(reviewWindow);
+    controls.hidden = false;
+    updatePlayback();
+  </script>
+</body>
+</html>
+
+
