@@ -61,61 +61,6 @@
     .button:hover { text-decoration: underline; }
     .button:focus-visible { outline: 2px solid; outline-offset: 4px; }
 
-    .hero .actions .button {
-      --glow-inner: 255, 195, 40;
-      --glow-outer: 232, 153, 20;
-      box-shadow: 0 0 .55rem rgba(var(--glow-inner), .65),
-                  0 0 1.25rem rgba(var(--glow-outer), .42);
-    }
-
-    .hero .actions .button.primary {
-      box-shadow: 0 0 .4rem .12rem #fff, 0 0 1.15rem .3rem rgba(255, 255, 255, .9);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero .actions .button {
-        animation: hero-button-glow 4s ease-in-out infinite alternate;
-        position: relative;
-      }
-
-      .hero .actions .button::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        pointer-events: none;
-        background: linear-gradient(110deg, transparent 34%, rgba(255, 255, 255, .9) 50%, transparent 66%);
-        background-size: 300% 100%;
-        animation: hero-button-wave 5s linear infinite;
-      }
-
-      .hero .actions .button.primary {
-        animation-name: hero-button-white-glow;
-      }
-
-      .hero .actions .button + .button::after {
-        animation-delay: 1.65s;
-      }
-    }
-
-    @keyframes hero-button-wave {
-      from { background-position: 100% 0; }
-      42%, to { background-position: 0 0; }
-    }
-
-    @keyframes hero-button-glow {
-      to {
-        box-shadow: 0 0 .8rem rgba(var(--glow-inner), .85),
-                    0 0 1.65rem rgba(var(--glow-outer), .58);
-      }
-    }
-
-    @keyframes hero-button-white-glow {
-      to {
-        box-shadow: 0 0 .6rem .2rem #fff, 0 0 1.6rem .45rem #fff;
-      }
-    }
-
     .photo {
       display: block;
       width: 100%;
